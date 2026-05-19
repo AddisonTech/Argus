@@ -1,0 +1,34 @@
+# ModBridge simulator config for Argus demo
+# Run with: modbridge simulate --config examples/factory_floor.toml
+#
+# Designed to produce realistic anomalies within ~90 seconds:
+#   - Motor current (40003) uses a counter to simulate gradual load increase,
+#     triggering a CUSUM drift alert as it climbs above baseline
+#   - Supply temperature (40001) oscillates on a sine wave -- normal operation
+#   - Discharge pressure (40002) random-walks with moderate noise
+#   - Tank level (40004) is held static -- no anomaly expected
+
+[[register]]
+address = 40001
+initial = 125
+behavior = "sine"
+min = 100
+max = 150
+period = 120
+
+[[register]]
+address = 40002
+initial = 85
+behavior = "walk"
+delta = 3
+
+[[register]]
+address = 40003
+initial = 28
+behavior = "counter"
+step = 1
+
+[[register]]
+address = 40004
+initial = 850
+behavior = "static"

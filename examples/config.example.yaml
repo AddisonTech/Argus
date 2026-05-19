@@ -1,0 +1,55 @@
+modbridge:
+  url: "http://host.docker.internal:3000"   # ModBridge serve URL
+  poll_interval: 5                           # seconds between reads
+
+detection:
+  window: 60            # readings used to build the rolling baseline
+  sigma_threshold: 3.0  # standard deviations for control limit alert
+  cusum_threshold: 5.0  # CUSUM threshold multiplier (x stddev)
+  roc_threshold: 0.20   # rate-of-change as fraction of operating range per interval
+
+ollama:
+  url: "http://host.docker.internal:11434"
+  model: "llama3.2"     # any model you have pulled -- llama3.2, mistral, etc.
+
+alerts:
+  min_severity: "medium"    # low | medium | high | critical
+  teams_webhook: ""         # Incoming Webhook URL, or leave blank to disable
+  smtp:
+    host: ""                # e.g. smtp.gmail.com
+    port: 587
+    username: ""
+    password: ""
+    from_addr: ""
+    to: []                  # e.g. ["engineer@example.com"]
+
+database:
+  path: "/data/argus.db"    # persisted via Docker volume
+
+api:
+  port: 8000
+
+registers:
+  - address: 40001
+    name: "Supply Temperature"
+    unit: "F"
+    low_limit: 60
+    high_limit: 200
+
+  - address: 40002
+    name: "Discharge Pressure"
+    unit: "PSI"
+    low_limit: 0
+    high_limit: 150
+
+  - address: 40003
+    name: "Motor Current"
+    unit: "A"
+    low_limit: 0
+    high_limit: 50
+
+  - address: 40004
+    name: "Tank Level"
+    unit: "gal"
+    low_limit: 0
+    high_limit: 1000

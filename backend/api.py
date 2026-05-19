@@ -33,8 +33,19 @@ async def _broadcast(event_type: str, data: Any) -> None:
 
 
 async def _on_reading(address: int, value: float, timestamp: str) -> None:
-    _current[address] = {"address": address, "value": value, "timestamp": timestamp}
-    await _broadcast("register_update", {"address": address, "value": value, "timestamp": timestamp})
+    reg_meta = {r.address: r for r in _cfg.registers} if _cfg else {}
+    meta = reg_meta.get(address)
+    data = {
+        "address": address,
+        "value": value,
+        "timestamp": timestamp,
+        "name": meta.name if meta else str(address),
+        "unit": meta.unit if meta else "",
+        "low_limit": meta.low_limit if meta else 0.0,
+        "high_limit": meta.high_limit if meta else 65535.0,
+    }
+    _current[address] = data
+    await _broadcast("register_update", data)
 
 
 async def _on_anomaly(anomaly: AnomalyEvent) -> None:

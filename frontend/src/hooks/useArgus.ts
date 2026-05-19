@@ -46,7 +46,7 @@ export function useArgus() {
           const snap = msg.data as RegisterReading[]
           setRegisters((prev) => {
             const next = { ...prev }
-            for (const r of snap) next[r.address] = r
+            for (const r of snap) next[r.address] = { ...prev[r.address], ...r }
             return next
           })
         } else if (msg.type === 'register_update') {
